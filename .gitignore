@@ -1,0 +1,9 @@
+# Generated data, estimates, models, and local environments.
+data/
+outputs/
+.venv/
+__pycache__/
+*.py[cod]
+.DS_Store
+.env
+.env.*

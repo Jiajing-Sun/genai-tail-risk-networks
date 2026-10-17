@@ -1,0 +1,151 @@
+{
+ "protocol": "PROTOCOL.md (v1.0 frozen 2026-10-14T10:47Z; v2.0/v2.1 neural configurations; changes 1-5)",
+ "sample": {
+  "grid": "2020-01-01 00:00 to 2025-12-31 23:00 UTC, hourly",
+  "development": "2020-01..2021-06",
+  "validation": "2021-07..2021-12",
+  "test": "2022-01..2025-12",
+  "refit_dates_validation": [
+   "2021-07-01",
+   "2021-10-01"
+  ],
+  "refit_dates_test": [
+   "2022-01-01",
+   "2022-04-01",
+   "2022-07-01",
+   "2022-10-01",
+   "2023-01-01",
+   "2023-04-01",
+   "2023-07-01",
+   "2023-10-01",
+   "2024-01-01",
+   "2024-04-01",
+   "2024-07-01",
+   "2024-10-01",
+   "2025-01-01",
+   "2025-04-01",
+   "2025-07-01",
+   "2025-10-01"
+  ],
+  "fitting_window_months": 24
+ },
+ "panels": {
+  "conf": [
+   "BTCUSDT",
+   "ETHUSDT",
+   "BNBUSDT",
+   "DOGEUSDT",
+   "XRPUSDT",
+   "ADAUSDT",
+   "MATICUSDT",
+   "LTCUSDT",
+   "LINKUSDT",
+   "EOSUSDT"
+  ],
+  "dev": [
+   "BTCUSDT",
+   "ETHUSDT",
+   "BNBUSDT",
+   "XRPUSDT",
+   "LTCUSDT",
+   "ADAUSDT",
+   "TRXUSDT",
+   "LINKUSDT",
+   "XLMUSDT",
+   "ETCUSDT"
+  ],
+  "migrations": {
+   "MATICUSDT": "POLUSDT (1:1)",
+   "EOSUSDT": "AUSDT (1:1)"
+  }
+ },
+ "network": {
+  "tau": 0.05,
+  "burn_hours": 24,
+  "lambda_grid": "20 log-spaced in [1e-3, 1] x lambda_max, GACV",
+  "frm": "336-h sub-windows, 20 per panel, 20 log-spaced in [1e-4, 1] x lambda_max",
+  "node_score": "positive out-strength",
+  "ties": "abs out-strength, then pre-test liquidity order",
+  "solver": "Frisch-Newton interior point (netlib.rq_fnb)"
+ },
+ "reference_band": {
+  "type": "moving-block bootstrap, 168-h blocks",
+  "B": 100,
+  "seed": 20261014,
+  "frm_band_B": 20,
+  "frm_band_seed": 777
+ },
+ "generators": {
+  "SB": {
+   "type": "stationary bootstrap",
+   "mean_block": "Politis-White on squared EW return (capped at 168 h)"
+  },
+  "GARCH": {
+   "type": "GJR-GARCH(1,1)-t margins + Student-t copula (Kendall tau inversion; nu by profile likelihood)"
+  },
+  "DDPM": {
+   "iters": 6000,
+   "batch": 128,
+   "lr": 0.0002,
+   "T": 200,
+   "ch": 96,
+   "transform": "none",
+   "seeds": [
+    1,
+    2,
+    3
+   ]
+  },
+  "TG_v21_audit_only": {
+   "iters": 10000,
+   "batch": 500,
+   "lr_g": 0.0001,
+   "lr_d": 0.0001,
+   "status": "superseded; implementation-audit record"
+  },
+  "TG3_candidate": {
+   "iters": 3000,
+   "batch": 1000,
+   "lr_g": 0.0001,
+   "lr_d": 1e-05,
+   "out_scaling": true,
+   "checkpoint": "min training-window target error every 500 it"
+  },
+  "panels_per_refit": 10,
+  "path_hours": 168,
+  "sampling_seed": "1000 + training seed"
+ },
+ "allocation": {
+  "rule": "equal start, halve top-3 nodes, redistribute equally",
+  "execution_lag_hours": 1,
+  "costs_bp": [
+   0,
+   10,
+   25
+  ],
+  "paired_bootstrap": {
+   "mean_block_days": 20,
+   "draws": 2000,
+   "seed": 7
+  },
+  "risk_matching": "trailing 90-day covariance, scale to HN volatility"
+ },
+ "simulations": {
+  "designs": [
+   "A",
+   "B"
+  ],
+  "n": [
+   17520,
+   8760
+  ],
+  "reps_classical": 50,
+  "reps_ddpm": 4,
+  "R": 5,
+  "reference_n": 500000,
+  "seed_train": "50000 + 7*rep + n (+1,000,003 for design B)",
+  "seed_reference": 10000
+ },
+ "benchmark_portfolios_seed": 2024,
+ "strategy_set_seed": 12345
+}
