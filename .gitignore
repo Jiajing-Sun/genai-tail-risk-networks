@@ -7,3 +7,11 @@ __pycache__/
 .DS_Store
 .env
 .env.*
+/Revision_202611*/**/*.csv
+/Revision_202611*/**/*.json
+/Revision_202611*/**/*.npz
+/Revision_202611*/**/*.pkl
+/Revision_202611*/**/*.tex
+/Revision_202611*/**/*.png
+/Revision_202611*/**/*.pdf
+/Revision_202611*/**/*.txt

@@ -1,0 +1,94 @@
+STATIONARY-BOOTSTRAP RESTART CORRECTION — ISOLATED REPLICATION COPY
+Created 7 November 2026. Originals are not overwritten.
+
+SOURCE AND DESTINATION
+Top-level code defaults to this package root. Set TAILRISK_SOURCE_ROOT only
+when intentionally using an external complete legacy source archive. Every generated output
+is written below this directory's outputs/, not the source outputs/ directory.
+
+Restart rules
+1. Each geometric SB restart starts a new regression segment, even when the
+   resampled source indices happen to be adjacent. Source gaps and outer path
+   boundaries also end segments.
+2. The original R*K return paths are reproduced elementwise. Extra whole paths
+   are drawn from the continuing random stream AFTER all original panels have
+   been drawn, in panel order. A length-L segment supplies max(L-24,0) eligible
+   regression rows. Eligible rows are trimmed to the historical target.
+3. Conventional return diagnostics retain the original return scenarios. The
+   separate Nov2 equal-week sensitivity remains a distinct analysis.
+4. FRM keeps the original 20 selected two-path starts. Starting there, it extends
+   through subsequent generated paths until 288 eligible rows are available,
+   then trims to 288. Thus starts and usable row counts are held fixed while the
+   number of complete paths can grow. No cross-restart history is borrowed.
+5. Four-hour sensitivity discards any aggregated four-hour bar containing an
+   internal restart. Six complete bars of within-segment history are required.
+   Extra paths for this sensitivity are drawn only AFTER all hourly panels have
+   been replenished, so primary hourly samples remain unchanged.
+6. Simulation-only short-block cases (fitted geometric mean below eight hours)
+   use the exact conditional nonempty-path law in sb_streaming.py. A stable
+   dynamic program computes success directly; geometric waiting counts represent
+   empty paths, and a conditioned positive path resumes unconditional transitions
+   after its first eligible segment. All retained segments keep their own prefix
+   and boundary. This has the same probability law but a different PRNG mapping
+   from scalar replenishment; only the original R*K paths are reproduced bitwise.
+   Python-integer represented-path counts, skipped empty counts, actual positive
+   path draws and retained-segment counts are recorded separately. Fitted block
+   lengths are never increased. Empirical/Nov2 scalar streams are unchanged.
+7. B/8760/rep30 has mean block length exactly one and cannot supply any eligible
+   row. All 200 replications are processed: 199 estimable, one explicit structural
+   failure, 995 successful SB panel-network fits. Recovery includes the failure
+   in the 50 planned replications; network/ES means for B/8760 use 49 finite cases.
+   sim_structural_failures.csv and sim_summary.csv make this denominator explicit.
+
+Completed Nov2 primary fits are reused only for the corresponding 160 Binance
+test panels. Their path counts/target counts are checked against regenerated
+paths. Common-penalty, unpenalised and FRM fits are newly recomputed. Validation,
+alternative-universe, secondary-specification and simulation SB fits are rerun.
+Unchanged observed/MBB/GARCH/DDPM outputs are copied from the original archive;
+they are not relabelled as new training runs.
+
+EXECUTION AND STATUS
+Create the documented Python environment from requirements.txt.
+The archived propagation queue is distributed with Online Resource 4.
+The repository README gives the commands for fresh refits.
+It defaults to two fitting workers and checkpoints each empirical panel and
+simulation replication. An explicit outputs/logs/worker_budget.json may raise
+the empirical, secondary or simulation budget to at most eight workers after
+other jobs release CPU resources. It stops on an error, with its log retained. Re-running
+resumes successful scientific checkpoints; stage completion markers avoid
+repeating completed table/evaluation stages.
+
+The authoritative progress report is outputs/logs/boundary_queue_status.json.
+Per-stage *.complete.json files mean the command completed successfully; they
+do not certify substantive reviewer requests outside this boundary correction.
+During execution, staged copies can still contain old SB values. A corrected
+empirical result has top-level boundary_version=1; corrected simulation SB
+values have result['gens']['SB']['boundary_version']=1. Do not use staged old
+values in a revised-results claim. All final outputs require numerical and
+manuscript consistency checking after the queue completes.
+
+SMALL CHECKS
+code/test_segmented_paths.py checks internal and outer restart exclusion,
+short segments, reused numeric labels at outer joins, four-hour partial bars,
+and preservation of initial return paths. Each empirical rerun additionally
+checks all original archived return paths elementwise and exact target rows.
+For simulation replication 0 in each design/sample-size cell, the old first
+SB network is reproduced before replacing it with its corrected estimate.
+The expanded ten-check suite also tests conditional replenishment, rare-probability
+stability, original-path hashes, feature equivalence after dropping unusable
+segments, sampling-law moments and represented-path counts exceeding int64.
+Independent short-block QC additionally uses exhaustive finite-state enumeration,
+scalar rejection sampling and high-precision rare-probability arithmetic.
+
+OUTPUTS
+outputs/compact_refits/: corrected compact results with boundary metadata.
+outputs/simulation/: corrected full simulation replication records.
+Full empirical path arrays and intermediate checkpoints are not redistributed.
+outputs/tables/: regenerated CSV inputs and paper tables.
+outputs/figures/: regenerated paper figures.
+outputs/provenance/: verification reports, legacy path hashes, code hashes.
+Runtime logs are produced by rerunning scripts and are not redistributed.
+
+This correction alone does not complete reviewer requests for diagnostic
+power, reference calibration, alternative allocation rules, DDPM checks or
+simulation mechanism ablations; those analyses are tracked separately.
