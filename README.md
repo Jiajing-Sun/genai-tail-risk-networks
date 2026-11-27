@@ -1,6 +1,8 @@
 # Do generated cryptocurrency scenarios preserve conditional tail networks?
 
-Replication code for the study by Jiajing Sun, Ruting Wang and Junda Wu. The analysis compares stationary bootstrap, GJR-GARCH with a Student-t copula, and diffusion scenarios using marginal and risk diagnostics, conditional tail networks, and portfolio allocation. [Article DOI](https://doi.org/10.1007/s44491-026-00044-3)
+This repository contains the replication code for the final accepted version of the article by Jiajing Sun, Ruting Wang and Junda Wu in *Management & Marketing*. The replication package cited in the article is archived as Online Resource 4. [GitHub release `paper-v1.0.0`](https://github.com/Jiajing-Sun/genai-tail-risk-networks/releases/tag/paper-v1.0.0)
+
+The analysis compares stationary bootstrap, GJR-GARCH with a Student-t copula, and diffusion scenarios using marginal and risk diagnostics, conditional tail networks, and portfolio allocation. [Article DOI](https://doi.org/10.1007/s44491-026-00044-3)
 
 ## Start here
 
