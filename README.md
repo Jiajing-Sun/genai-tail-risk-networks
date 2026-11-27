@@ -1,4 +1,24 @@
-# Generative AI and tail-risk networks
+# Do generated cryptocurrency scenarios preserve conditional tail networks?
+
+Replication materials for the article by Jiajing Sun, Ruting Wang and Junda Wu (DOI [10.1007/s44491-026-00044-3](https://doi.org/10.1007/s44491-026-00044-3)).
+
+## November 2026 revision
+
+- [Online Resource 4 — full replication package](https://github.com/Jiajing-Sun/genai-tail-risk-networks/releases/tag/paper-v1.0.0)
+- [Revised analysis code and package instructions](revised/)
+
+| Online resource | Contents | Where to find it |
+| --- | --- | --- |
+| 1 | Data manifest and cleaning report | `manuscript/supplement_1.pdf` in the ZIP. The corresponding CSV is `outputs/tables/data_manifest_all.csv`. |
+| 2 | Analysis protocol, change log and freeze record | `manuscript/supplement_2.pdf` in the ZIP, with the protocol and freeze log under `docs/`. |
+| 3 | Supplementary analyses, Tail-GAN implementation audit and computational details | `manuscript/supplement_3.pdf` in the ZIP, with follow-up analyses under `Revision_20261107/`. |
+| 4 | Revised replication package | Release asset `Online_Resource_4_Replication_package.zip` |
+
+Paths inside the archive are relative to its `replication_package/` directory. The PDFs in the ZIP match the three author-supplied PDFs from the November revision. The ZIP includes the file-level data manifest with checksums and saved analytical outputs. The data acquisition scripts retrieve exchange data from Binance and Kraken.
+
+The October 2026 source and its commands are retained below for reference.
+
+## October 2026 source
 
 Analysis code for **Can Generative AI Preserve Tail-Risk Networks? Evidence from Cryptocurrency Markets**, by Jiajing Sun, Ruting Wang, and Junda Wu.
 
@@ -6,7 +26,7 @@ The study compares distributional diagnostics, conditional lower-tail network pr
 
 ## Layout
 
-All Python and shell scripts live in the repository root. There are no nested source packages. Running the analyses creates `data/` and `outputs/`, whose subdirectories separate downloaded archives, processed panels, refits, tables, figures, and simulation results. These generated files are not tracked by Git.
+The October 2026 Python and shell scripts live in the repository root. Running the analyses creates `data/` and `outputs/`, whose subdirectories separate downloaded archives, processed panels, refits, tables, figures, and simulation results. These generated files are not tracked by Git.
 
 This is a source-code repository. It does not include price data, trained models, saved estimates, manuscript files, editorial correspondence, or local execution logs. Public input data are downloaded by the supplied scripts. Existing numerical routines, sample definitions, and random seeds are retained; the public version reorganises paths, formats the code, adds explanatory comments, and makes the batch entry points portable.
 

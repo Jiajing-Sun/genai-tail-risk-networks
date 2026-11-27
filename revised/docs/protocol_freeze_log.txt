@@ -1,0 +1,5 @@
+2026-10-14T10:47:22Z PROTOCOL.md v1.0 sha256=7177104d13b6141404af46a44452d399b6353e6402b77eefc7462d058a8bf21f (no test-period results computed yet)
+2026-10-14T14:29:21Z PROTOCOL.md v2.0 sha256=a8a8484316f8765c5cbd07df9e5bca19e6514b4aac9c95d85f750ba08f65e7c6 (DDPM frozen; no test-period generator/network/allocation results inspected)
+2026-10-14T15:25:54Z PROTOCOL.md v2.1 sha256=24c54ba8a26e8b202ec93ba5968cdf06d1ba76f23cc1db1e061623501ebf8a53 (Tail-GAN frozen; no test-period generator/network/allocation results inspected)
+2026-10-17T03:43:35Z PROTOCOL.md change 5 logged sha256=394c7999c88a59067bf14eeceae265176f8cd3d76863a5347de9e724ea2d0ee0 (before any Tail-GAN v3 test-period computation)
+2026-10-17T06:12:34Z PROTOCOL.md Tail-GAN audit decision logged sha256=57767bc8815f78e27066693af78f34a5cd8f85c11c402260354e0a6326797451
